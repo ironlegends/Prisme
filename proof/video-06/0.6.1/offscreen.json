@@ -1,0 +1,28 @@
+{
+  "bus_writes_with_filter_model": 4866,
+  "bus_writes_without_filter_model": 5952,
+  "changed_including_first": [
+    733,
+    959,
+    959
+  ],
+  "compared_rgb_values": 23808,
+  "mismatch_count": 0,
+  "physical_writes": 0,
+  "samples": 992,
+  "video_sha256": "4a3db1b65f8959ad3598075506ff8853afad8724493447c18d406da514320a65",
+  "selected_frames": [
+    737,
+    959,
+    959
+  ],
+  "sample_rate_hz": 20,
+  "source_rate_hz": 25,
+  "offscreen": true,
+  "reference_order": [
+    "gpu",
+    "memory_a",
+    "memory_b"
+  ],
+  "source_revision_sha256": "bb7bfb767fe593266a61924808b393fc9233d236acf554e53d1acca5e6e08d85"
+}

@@ -1,0 +1,53 @@
+{
+  "sample_seconds": 180.0,
+  "samples": 61,
+  "logical_cpus": 20,
+  "Prisme": {
+    "cpuPct": 0.1033,
+    "residentMiB": {
+      "first": 63.77,
+      "min": 63.7,
+      "median": 63.96,
+      "max": 64.08,
+      "last": 64.08
+    },
+    "privateMiB": {
+      "first": 69.68,
+      "min": 69.55,
+      "median": 69.65,
+      "max": 69.71,
+      "last": 69.71
+    },
+    "handles": {
+      "first": 600.0,
+      "min": 589.0,
+      "median": 595.0,
+      "max": 601.0,
+      "last": 601.0
+    }
+  },
+  "OpenRGB": {
+    "cpuPct": 0.0109,
+    "residentMiB": {
+      "first": 14.64,
+      "min": 14.64,
+      "median": 14.64,
+      "max": 14.83,
+      "last": 14.83
+    },
+    "privateMiB": {
+      "first": 4.24,
+      "min": 4.24,
+      "median": 4.24,
+      "max": 4.3,
+      "last": 4.3
+    },
+    "handles": {
+      "first": 163.0,
+      "min": 163.0,
+      "median": 163.0,
+      "max": 163.0,
+      "last": 163.0
+    }
+  }
+}

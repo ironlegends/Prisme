@@ -1,0 +1,16 @@
+{
+  "claim": " \n {\"\\u0069nvite\" : \"\\u00@NIBBLE@@TAIL@\"}\r\n",
+  "empty": " \t{}\n",
+  "badProof": "{\"invite\":\"xyz\"}",
+  "badClaim": [
+    "[]",
+    "{\"invite\":0}",
+    "{\"invite\":\"\",\"\\u0069nvite\":\"@TOKEN@\"}",
+    "{\"invite\":\"@TOKEN@\",\"extra\":0}"
+  ],
+  "badEmpty": [
+    "[]",
+    "{\"extra\":0}",
+    "{} true"
+  ]
+}

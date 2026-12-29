@@ -1,0 +1,9 @@
+Prisme
+Copyright 2026 Prisme contributors
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Third-party components retain their own licenses. See THIRD-PARTY.txt
+for the cooling tables, PawnIO modules, QR decoder and interoperability
+references. THIRD-PARTY-COMPLETE.txt contains Rust and QR notices.
+The PawnIO module license is in third-party/PawnIO.Modules/COPYING.

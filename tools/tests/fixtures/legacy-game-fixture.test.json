@@ -1,0 +1,18 @@
+{
+  "collections": {
+    "version": 1,
+    "startup": {"scene": "Game"},
+    "slots": [
+      {"name": "Legacy HUD", "look": {"scene": "Game", "game": "Grand Theft Auto V Legacy", "focus": [5, 84, 24, 8]}},
+      {"name": "Retained lighting", "look": {"scene": "Aurora"}},
+      null
+    ]
+  },
+  "macros": [
+    {"rules": [
+      {"trigger": "Clock", "value": "17:00", "action": {"Level": 67}, "program": {"then": [{"action": {"Saved": 0}}]}, "enabled": true},
+      {"trigger": "Clock", "value": "18:00", "action": {"Scene": 1}, "enabled": true},
+      {"trigger": "Clock", "value": "19:00", "action": {"Scene": 15}, "enabled": true}
+    ]}
+  ]
+}

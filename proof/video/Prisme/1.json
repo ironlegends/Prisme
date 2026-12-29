@@ -1,0 +1,26 @@
+{
+  "process": "Prisme",
+  "sha256": "ae6acb4e602dda95041aad4f6922899d1b87bc196d75a62c0775873a7a30493a",
+  "video_sha256": "4a3db1b65f8959ad3598075506ff8853afad8724493447c18d406da514320a65",
+  "series": 1,
+  "processors": 20,
+  "samples": 207,
+  "elapsed": 49.439,
+  "cpuPct": 0.4883,
+  "residentMiB": 48.62,
+  "privateMiB": 69.99,
+  "maxResident": 48.75,
+  "playback": {
+    "frames": 1239,
+    "elapsed": 49.522,
+    "lateOver40": 0,
+    "p95Ms": 2.64
+  },
+  "gpu": {
+    "samples": 47,
+    "seconds": 43.1,
+    "dedicatedMiB": 30.438,
+    "sharedMiB": 1.246,
+    "engine3dPct": 0.7771
+  }
+}

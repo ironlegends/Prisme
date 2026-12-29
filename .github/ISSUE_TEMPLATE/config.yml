@@ -1,0 +1,6 @@
+# Direct sensitive reports away from public issues.
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability privately
+    url: https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately
+    about: Read the private reporting instructions. Do not open a public issue.

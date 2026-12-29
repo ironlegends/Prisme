@@ -1,0 +1,31 @@
+# Native Prisme Mobile lab
+
+Separate Windows binary for a bounded, read-only mock. The normal Prisme manifest, installer, executable and frontend do not include it. No system status, process, desktop, capture, device or fan commands are available. No route, service, scheduled task, TLS trust or Tailscale settings are created.
+
+Build this manifest explicitly and offline. It requires the `mobile-token-lab` feature, plus `--enable-mock https://prisme.wire-test.ts.net:<test-port>` and private stdin/stdout pipes to listen. Never send those pipes to logs. The owning test supervisor starts the binary directly, receives the one-time local transport proof and OS-assigned loopback port, and keeps invitation, approval and revocation on the private pipes. The lab closes on owner EOF, after 96 accepted connections or after five minutes.
+
+```powershell
+cargo build --locked --offline -j 1 --manifest-path tools/mobile-native-lab/Cargo.toml --features mobile-token-lab
+```
+
+Use the existing [TLS smoke](../tests/mobile/mobile-token-wire.test.mjs) with `PRISME_MOBILE_NATIVE_LAB_EXE` pointing to the exact binary, and an ephemeral certificate/key for the test hostname. The TLS driver is only a QA fixture, not a permanent proxy. It preserves Host and Origin and authenticates the loopback hop. The native server has no TLS certificate or external listener.
+
+Hyper HTTP/1 and Tokio replace any custom request parser. The four cached HTTP/runtime crate archives total about 1.25 MiB before transitive crates; that is **not** executable size or runtime memory. They are dependencies only of this separate manifest. The lab limits headers to 4 KiB and the Hyper connection buffer to 8 KiB, limits header wait and each connection's lifetime, disables keep-alive, and requires fixed-size JSON of at most 96 bytes for the three POSTs. Exact Host, exact Origin and the private hop are required for those requests. The landing GET does not consult or log cookies. Authenticated POSTs refuse cookies, and a future browser client should keep the token in memory and use `credentials: 'omit'`. Responses never set a cookie, grant CORS, or redirect. They are no-store and disallow embedding.
+
+In an earlier Windows lab test, the same binary (1,745,920 bytes) served the same static GET over both direct loopback HTTP and the temporary TLS proxy. The TLS smoke uses no Origin for GET, exercises both absent and synthetic Cookie, strips Cookie without interpreting its value at the test edge, and refuses a wrong Host or SNI. Authenticated POSTs still reject cookies. The pipe type check is not an OS identity or ACL check. The five-minute cutoff was not waited out; real Serve and Safari remain untested.
+
+## Before a real private trial
+
+Check for existing Serve and Funnel ports before a trial. Status output alone cannot prove availability, ACL behavior or certificate validity. Tailscale's [Serve documentation](https://tailscale.com/docs/reference/tailscale-cli/serve) describes how TLS and localhost forwarding are separated.
+
+A later approved trial needs an exclusive private HTTPS origin, preserved authority including port, verified SNI and certificate name/chain, and an authorized device/ACL. Verify the chosen port is absent from Funnel and verify refusal out of the tailnet. Prefer a different name; with a shared hostname only non-cookie bearer mode is eligible. Do not change the current node's tags, Funnel or unrelated Serve routes. This binary accepts only the synthetic origin. Real pairing, owner handoff and the production local-hop trust boundary require separate validation.
+
+## Full browser mock
+
+`tools/tests/mobile/mobile-ui-loopback.test.mjs` serves the existing mobile controls through a new temporary HTTPS edge on loopback. It uses the exact native lab executable, no build or install. Only the lab-served document opts into same-origin Fetch; the ordinary static preview still forbids networking. The owner issues, approves and revokes through the supervised private pipe, never an HTTP route. The tab keeps only the volatile proof and clears it on page exit; neither invitation nor proof goes in a URL, log or storage.
+
+A browser may claim, confirm, read status and submit a bounded simulated scene, brightness or pause. Those last actions are **test fixture state**, not a Rust product API. Each one calls the existing Rust `status` auth path through the protected loopback hop. Before assigning a sample, the serial Node handler checks its current generation and monotonic cutoff (five minutes from before Rust started). Owner revocation invalidates the generation immediately, even during the Rust request. The existing native token expiry is still authoritative in Rust. There is no distributed transaction or proof of OS-level atomicity: absence of a current decision aborts the simulated mutation. The edge only serves a fixed asset list, drops Cookie on static GET and refuses it on POST; no redirects, third-party fetch, real identity headers, hardware or desktop IPC.
+
+Run the Node browser test with the two fixture settings in the [smoke instructions](../tests/mobile/mobile-token-wire.test.mjs), plus `PRISME_MOBILE_LAB_PLAYWRIGHT` and `PRISME_MOBILE_LAB_CHROME` (already installed local executables/module). It rejects wrong origin/destination and out-of-range values, exercises the commit cutoff with a controlled clock, and checks no implicit request when Chrome returns after revocation and no connection after the worker stops. No claim of physical memory erasure. The local certificate is pinned only for the isolated Chrome process, not installed in Windows. `PRISME_MOBILE_BROWSER_EXPIRY=1` waits 120 seconds for actual invitation expiry, not the longer native active-token lifetime.
+
+Chrome mobile sizing and keyboard are not iPhone Safari. The previous private Serve trial proved an inert page and its scoped access, not this app. Before a real read-only iPhone pilot, review the actual Windows ingress and trust boundary in [the Serve plan](../../mobile/pairing/SERVE-PILOT.md). Keep the test hop and this TLS fixture out of deployment. Use one authorized private origin/device with exact TLS and ACLs, perform off-tailnet refusal while active, then verify owner consent, denial, reload and revocation in Safari; close the route and remove only the approved temporary rule. No real controls over this scope.

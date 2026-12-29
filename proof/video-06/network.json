@@ -1,0 +1,14 @@
+{
+  "elapsed_seconds": 120.005,
+  "polls": 239,
+  "processes": {
+    "OpenRGB": {
+      "polls_by_socket_type": {},
+      "present": 239
+    },
+    "Prisme": {
+      "polls_by_socket_type": {},
+      "present": 239
+    }
+  }
+}

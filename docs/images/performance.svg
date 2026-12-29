@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 362" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="19">
+  <rect x=".5" y=".5" width="559" height="361" rx="14" fill="#070c11" stroke="#23313e"/>
+  <text x="26" y="67" fill="#f6f9fe" font-size="48" font-weight="700">4×</text>
+  <text x="28" y="96" fill="#b6cbdd">less processor</text>
+  <text x="214" y="37" fill="#f6f9fe" font-weight="700">Prisme</text>
+  <text x="532" y="37" fill="#f6f9fe" font-weight="700" text-anchor="end">0.70%</text>
+  <path fill="#8dd9ff" d="M214 45h75.2a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H214z"/>
+  <text x="214" y="84" fill="#b6cbdd">SignalRGB</text>
+  <text x="532" y="84" fill="#b6cbdd" text-anchor="end">2.81%</text>
+  <path fill="#526c83" d="M214 92h314.0a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H214z"/>
+  <path stroke="#23313e" d="M28 122h504"/>
+  <text x="26" y="185" fill="#f6f9fe" font-size="48" font-weight="700">7×</text>
+  <text x="28" y="214" fill="#b6cbdd">less memory</text>
+  <text x="214" y="155" fill="#f6f9fe" font-weight="700">Prisme</text>
+  <text x="532" y="155" fill="#f6f9fe" font-weight="700" text-anchor="end">107 MiB</text>
+  <path fill="#8dd9ff" d="M214 163h40.4a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H214z"/>
+  <text x="214" y="202" fill="#b6cbdd">SignalRGB</text>
+  <text x="532" y="202" fill="#b6cbdd" text-anchor="end">766 MiB</text>
+  <path fill="#526c83" d="M214 210h314.0a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H214z"/>
+  <path stroke="#23313e" d="M28 240h504"/>
+  <text x="26" y="303" fill="#f6f9fe" font-size="48" font-weight="700">4×</text>
+  <text x="28" y="332" fill="#b6cbdd">less GPU</text>
+  <text x="214" y="273" fill="#f6f9fe" font-weight="700">Prisme</text>
+  <text x="532" y="273" fill="#f6f9fe" font-weight="700" text-anchor="end">0.92%</text>
+  <path fill="#8dd9ff" d="M214 281h72.0a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H214z"/>
+  <text x="214" y="320" fill="#b6cbdd">SignalRGB</text>
+  <text x="532" y="320" fill="#b6cbdd" text-anchor="end">3.85%</text>
+  <path fill="#526c83" d="M214 328h314.0a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H214z"/>
+</svg>

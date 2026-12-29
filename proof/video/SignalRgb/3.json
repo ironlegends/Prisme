@@ -1,0 +1,26 @@
+{
+  "process": "SignalRgb",
+  "sha256": "bf9efe1958ccaf82ad5c020e618d60b7000b55bbf1ed6a6934f2cf95c16d50af",
+  "video_sha256": "4a3db1b65f8959ad3598075506ff8853afad8724493447c18d406da514320a65",
+  "series": 3,
+  "processors": 20,
+  "samples": 207,
+  "elapsed": 49.44,
+  "cpuPct": 3.4938,
+  "residentMiB": 525.21,
+  "privateMiB": 891.95,
+  "maxResident": 531.95,
+  "playback": {
+    "frames": 1239,
+    "elapsed": 49.522,
+    "lateOver40": 0,
+    "p95Ms": 2.77
+  },
+  "gpu": {
+    "samples": 49,
+    "seconds": 45.28,
+    "dedicatedMiB": 83.059,
+    "sharedMiB": 44.918,
+    "engine3dPct": 4.5585
+  }
+}

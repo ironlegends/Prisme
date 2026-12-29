@@ -1,0 +1,108 @@
+{
+  "video_sha256": "4a3db1b65f8959ad3598075506ff8853afad8724493447c18d406da514320a65",
+  "screen": 1,
+  "logical_cpus": 20,
+  "prisme_sha256": "dfb443803e9c962435a5e07496034b123493394e7156b0151bbc8e91bc0fc076",
+  "module_sha256": "cc933c480af3b5e8030d90b0f8fca674904723d9935af5e3c6fb22740294ad5b",
+  "kit": 3,
+  "usb": 5,
+  "lamp": false,
+  "counter_seconds": 50.284,
+  "playback": {
+    "frames": 1239,
+    "elapsed": 49.522,
+    "lateOver40": 0,
+    "p95Ms": 2.14
+  },
+  "samples": 207,
+  "sample_seconds": 49.44,
+  "Prisme": {
+    "cpuPct": 0.1849,
+    "residentMiB": 65.83,
+    "privateMiB": 69.48
+  },
+  "OpenRGB": {
+    "cpuPct": 0.1501,
+    "residentMiB": 14.69,
+    "privateMiB": 4.31
+  },
+  "network": {
+    "modes": [],
+    "polls": 12
+  },
+  "first": {
+    "dxgi": 169,
+    "usb": [
+      114,
+      30,
+      63,
+      65,
+      66
+    ],
+    "frames": [
+      221,
+      221,
+      221
+    ],
+    "changes": [
+      70,
+      8,
+      9
+    ],
+    "writes": [
+      884,
+      221,
+      221
+    ]
+  },
+  "last": {
+    "dxgi": 619,
+    "usb": [
+      564,
+      363,
+      513,
+      515,
+      516
+    ],
+    "frames": [
+      671,
+      671,
+      671
+    ],
+    "changes": [
+      451,
+      454,
+      454
+    ],
+    "writes": [
+      2684,
+      671,
+      671
+    ]
+  },
+  "delta": {
+    "dxgi": 450,
+    "usb": [
+      450,
+      333,
+      450,
+      450,
+      450
+    ],
+    "frames": [
+      450,
+      450,
+      450
+    ],
+    "changes": [
+      381,
+      446,
+      445
+    ],
+    "writes": [
+      1800,
+      450,
+      450
+    ]
+  }
+}

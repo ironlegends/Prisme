@@ -1,0 +1,18 @@
+{
+  "collections": {
+    "version": 1,
+    "startup": {"scene": "Camera", "motion": {"mode": "halo"}},
+    "slots": [
+      {"name": "Legacy webcam", "look": {"scene": "Camera", "motion": {"mode": "traces"}}},
+      {"name": "Retained screen", "look": {"scene": "Screen", "motion": {"mode": "halo", "sensitivity": 73}}},
+      null
+    ]
+  },
+  "macros": [
+    {"rules": [
+      {"trigger": "Clock", "value": "17:00", "action": {"Level": 67}, "program": {"then": [{"action": {"Saved": 0}}]}, "enabled": true},
+      {"trigger": "Clock", "value": "18:00", "action": {"Scene": 1}, "enabled": true},
+      {"trigger": "Clock", "value": "19:00", "action": {"Scene": 13}, "enabled": true}
+    ]}
+  ]
+}

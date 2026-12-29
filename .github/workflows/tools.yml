@@ -1,0 +1,29 @@
+# The scripts around Prisme: measurements, video, updater, first phone pilot. Read-only, no secret.
+name: Tools
+
+on: workflow_call
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    name: Scripts
+    runs-on: windows-2025
+    timeout-minutes: 10
+    env:
+      RUSTUP_TOOLCHAIN: 1.100.1
+      CARGO_INCREMENTAL: 0
+      CARGO_PROFILE_DEV_DEBUG: 0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust, Playwright and the Python modules
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          rustup toolchain install 1.100.1 --profile minimal
+          npm install --ignore-scripts --global --prefix "$env:APPDATA\npm" playwright@1.66.0
+          python -m pip install --quiet psutil==7.2.2 numpy==2.5.5 opencv-python-headless==5.1.0.95
+      - name: Run the checks
+        run: python -X utf8 tools/tests/run_all.py tools

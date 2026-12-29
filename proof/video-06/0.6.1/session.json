@@ -1,0 +1,61 @@
+{
+  "release_sha256": "61391c27360de85d632ad7664e0ddc97922c269613de3e95dcb99d9718c7572b",
+  "module_sha256": "7fe0daf1189451c0b095abaa21f4a71bdd838a59dbf19d280486397fcda94964",
+  "checks": {
+    "deployment": true,
+    "module": true,
+    "shortcut": true,
+    "previousExe": true,
+    "settings": true,
+    "profile": true,
+    "fanSoftware": true,
+    "pawnIO": true
+  },
+  "post_playback": {
+    "0.6.0": {
+      "approximate_seconds": 131.474,
+      "active_outputs": 8,
+      "counters_after_sampling": {
+        "dxgi": 1244,
+        "frames": [
+          2497,
+          2497,
+          2497
+        ],
+        "changes": [
+          772,
+          951,
+          953
+        ],
+        "writes": [
+          9988,
+          2497,
+          2497
+        ]
+      }
+    },
+    "0.6.1": {
+      "approximate_seconds": 128.065,
+      "active_outputs": 8,
+      "counters_after_sampling": {
+        "dxgi": 1231,
+        "frames": [
+          898,
+          1075,
+          1077
+        ],
+        "changes": [
+          779,
+          955,
+          957
+        ],
+        "writes": [
+          3592,
+          1075,
+          1077
+        ]
+      }
+    }
+  },
+  "source_revision_sha256": "bb7bfb767fe593266a61924808b393fc9233d236acf554e53d1acca5e6e08d85"
+}

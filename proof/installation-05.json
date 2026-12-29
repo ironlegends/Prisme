@@ -1,0 +1,19 @@
+{
+  "version": "0.5.0",
+  "sha256": "a9d6d7acbfeba70b3f128128f073ac4775371c019b3ecd0b6b635617764041e2",
+  "moduleSHA256": "7fe0daf1189451c0b095abaa21f4a71bdd838a59dbf19d280486397fcda94964",
+  "checks": {
+    "releaseMatches": true,
+    "measuredExe": true,
+    "measuredModule": true,
+    "moduleRebuild": true,
+    "originalOpenRgbConfig": true,
+    "profilePreserved": true,
+    "collectionPreserved": true,
+    "favoritesPreserved": true,
+    "fanFilesPreserved": true,
+    "shortcutTargetVerified": true,
+    "rollbackVerified": true
+  },
+  "activePcOutputs": 8
+}

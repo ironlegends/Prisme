@@ -1,0 +1,39 @@
+{
+  "format": "prisme.pack.v1",
+  "name": "Fjord",
+  "effects": [
+    {
+      "name": "Under the ice",
+      "scene": { "Art": "Caustics" },
+      "colors": [[4, 14, 47], [67, 202, 214]],
+      "speed": 22,
+      "layers": [
+        {
+          "enabled": true, "art": "Mist",
+          "first": [5, 34, 76], "second": [176, 242, 238],
+          "speed": 13, "angle": 348, "mask": [0, 0, 100, 76],
+          "blend_mode": 1, "opacity": 45,
+          "links": [
+            {"source": "Triangle", "target": "Opacity", "period_ms": 13700,
+             "range": [14, 54], "curve": "Smooth", "keys": [[0, 0], [44, 24], [80, 93], [100, 100]]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Polar tide",
+      "scene": "Ocean",
+      "colors": [[5, 16, 53], [84, 229, 193]],
+      "speed": 38,
+      "layers": [
+        {
+          "enabled": true, "art": "Ribbon",
+          "first": [4, 26, 69], "second": [134, 153, 255],
+          "speed": 32, "angle": 16, "mask": [0, 0, 100, 100],
+          "blend_mode": 2, "opacity": 53,
+          "links": [{"source": "Pulse", "target": "Hue", "period_ms": 23000, "range": [0, 15]}]
+        }
+      ]
+    }
+  ]
+}

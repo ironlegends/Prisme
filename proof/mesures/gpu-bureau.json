@@ -1,0 +1,16 @@
+{
+  "sha256": "4678FFEC0F48DEAD349AD16D1A7ECFB1D756EEF57549F1A95A0E95A28E1C71AE",
+  "run": {
+    "synthetic": false
+  },
+  "prisme": {
+    "dedicatedMiB": 10.242,
+    "sharedMiB": 0.863,
+    "engine3dPct": 0.0
+  },
+  "signalRgb": {
+    "dedicatedMiB": 32.969,
+    "sharedMiB": 8.855,
+    "engine3dPct": 0.0
+  }
+}

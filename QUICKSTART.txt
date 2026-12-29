@@ -1,0 +1,60 @@
+Prisme 0.8.2
+Local RGB studio for Windows 11 x64
+
+Download Prisme-v0.8.2-windows-x64.zip and SHA256SUMS.txt from the
+same release. In PowerShell, run
+    Get-FileHash .\Prisme-v0.8.2-windows-x64.zip
+Compare the SHA-256 with the checksum file and release notes. Stop if
+they differ. The executables and PowerShell updater are unsigned.
+The source archive requires a compiler.
+
+Extract the whole ZIP into a new folder. For an existing installation,
+read docs/UPDATE.md first. Back up your settings and keep your cooling
+worker running. The updater installs or replaces only Prisme.exe.
+
+Open Prisme-Start.exe. If Visual C++ says Required, choose Download
+from Microsoft, then Verify file. After a match, run the selected
+installer yourself. Return to the guide and choose Check again.
+If you already have the runtime, you can open Prisme.exe directly.
+https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
+
+1. Choose Open Prisme. A fresh setup starts in Local preview.
+2. Choose Screen source in the bottom bar to match a monitor.
+   For a second monitor, open Lighting > Layout > Sources.
+3. In Devices, select the lights you want. Keep Govee off for PC-only
+   lighting. Use Layout and Isolate to position one device at a time.
+4. Close competing RGB apps. Keep the selected OpenRGB server running
+   if you use it, then choose Sync.
+5. Minimize Prisme to keep lighting active. Pause stops capture and
+   output. Stop releases the lighting devices. Exit before switching apps.
+
+Cooling can simulate a curve. Keep your cooling software running.
+To check for known devices, open PowerShell in this folder and run
+.\Prisme.exe --check-cooling
+A match among the 297 model groups does not qualify a fan or pump
+for physical control. A qualified worker must already be configured.
+The update leaves the existing worker and its protections in place.
+The new single-fan mode stays off. See docs/COOLING.md.
+
+The same Prisme.exe includes the iPhone app. A fresh setup has no
+phone listener. See docs/README.md for private Tailscale setup and
+approval. An existing iphone-origin.txt beside Prisme.exe can resume
+phone access at launch. An approved phone with lighting access can
+also send fan commands on a qualified installation while Windows is
+locked. Review that configuration before opening Prisme.
+
+English is the default. Choose Settings > Language to change it.
+OpenRGB is optional. In the guide, choose Download OpenRGB, then
+Choose ZIP to verify and prepare it. Both downloads can come from
+another PC. The guide never starts OpenRGB. Its scan can change
+lighting before Sync. Native RAM lighting requires PawnIO,
+SmbusI801.bin beside Prisme.exe and a Windows confirmation each
+session. See docs/OPENRGB.md.
+
+Prisme has no telemetry client, account sign-in or online updater.
+Enabled network lights receive colors on your local network.
+Keep profile.json, local settings and exported profiles private.
+
+For the update guide, hardware support and limits, see docs/README.md.
+Prisme is under the Apache License 2.0. See LICENSE and NOTICE, and
+THIRD-PARTY.txt and THIRD-PARTY-COMPLETE.txt for dependency notices.

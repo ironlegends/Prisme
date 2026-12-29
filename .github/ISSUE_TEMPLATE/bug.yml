@@ -1,0 +1,25 @@
+# Ask for enough context to reproduce one defect without collecting private data.
+name: Bug report
+description: Report something in Prisme that did not work as expected.
+labels: [bug]
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      description: Give the Prisme version and the affected Windows or phone environment.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Use synthetic data. Do not include private logs, tokens, QR codes or pairing links.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

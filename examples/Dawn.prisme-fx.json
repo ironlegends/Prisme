@@ -1,0 +1,52 @@
+{
+  "format": "prisme.fx.v1",
+  "layers": [
+    {
+      "enabled": true,
+      "art": "Dusk",
+      "first": [18, 38, 85],
+      "second": [244, 108, 69],
+      "speed": 20,
+      "angle": 15,
+      "mask": [0, 0, 100, 100],
+      "blend_mode": 0,
+      "opacity": 82,
+      "links": [
+        {
+          "source": "Triangle",
+          "target": "ColorMix",
+          "range": [0, 45],
+          "period_ms": 20000,
+          "curve": "Smooth",
+          "keys": [[0, 0], [45, 24], [100, 100]]
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "art": "Ribbon",
+      "first": [239, 147, 82],
+      "second": [255, 243, 198],
+      "speed": 23,
+      "angle": 5,
+      "mask": [0, 38, 100, 50],
+      "blend_mode": 1,
+      "opacity": 45,
+      "links": [
+        {
+          "source": "Pulse",
+          "target": "Opacity",
+          "period_ms": 10000,
+          "range": [12, 88]
+        },
+        {
+          "source": "Triangle",
+          "target": "PositionY",
+          "period_ms": 20000,
+          "range": [90, 20],
+          "curve": "Smooth"
+        }
+      ]
+    }
+  ]
+}

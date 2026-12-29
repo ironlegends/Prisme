@@ -1,0 +1,32 @@
+{
+  "elapsed_seconds": 120.003,
+  "polls": 240,
+  "processes": {
+    "FanSoftware": {
+      "polls_by_socket_type": {},
+      "present": 240
+    },
+    "GoveeDesktop": {
+      "polls_by_socket_type": {},
+      "present": 0
+    },
+    "OpenRGB": {
+      "polls_by_socket_type": {},
+      "present": 240
+    },
+    "Prisme": {
+      "polls_by_socket_type": {},
+      "present": 240
+    },
+    "SignalRgb": {
+      "polls_by_socket_type": {},
+      "present": 0
+    },
+    "SignalRgbService": {
+      "polls_by_socket_type": {
+        "TCP LISTEN bound loopback": 240
+      },
+      "present": 240
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "SignalRgb": {
+    "cpuPct": 3.2711,
+    "residentMiB": 524.39,
+    "privateMiB": 903.76,
+    "engine3dPct": 3.8038,
+    "dedicatedMiB": 101.562,
+    "sharedMiB": 44.918,
+    "lateOver40": 0
+  },
+  "Prisme": {
+    "cpuPct": 0.4314,
+    "residentMiB": 48.76,
+    "privateMiB": 69.86,
+    "engine3dPct": 0.7771,
+    "dedicatedMiB": 30.438,
+    "sharedMiB": 1.246,
+    "lateOver40": 0
+  },
+  "reductionPct": {
+    "cpuPct": 86.81,
+    "residentMiB": 90.7,
+    "privateMiB": 92.27,
+    "engine3dPct": 79.57,
+    "dedicatedMiB": 70.03,
+    "sharedMiB": 97.23
+  }
+}

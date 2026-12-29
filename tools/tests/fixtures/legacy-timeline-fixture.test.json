@@ -1,0 +1,24 @@
+{
+  "collections": {
+    "version": 1,
+    "startup": {"scene": "Timeline", "timeline": {"looping": false, "cues": [{"ms": 1000, "colors": [[1, 2, 3], [4, 5, 6]], "transition": "Hold"}, {"ms": 2000, "colors": [[8, 9, 10], [11, 12, 13]], "transition": "Linear"}]}},
+    "slots": [
+      {"name": "Legacy video track", "look": {"scene": "Timeline"}},
+      {"name": "Retained screen", "look": {"scene": "Screen", "motion": {"mode": "halo", "sensitivity": 73}}},
+      null
+    ]
+  },
+  "macros": [{"rules": [
+    {"trigger": "Clock", "value": "17:00", "action": {"Level": 67}, "program": {"then": [{"action": {"Saved": 0}}]}, "enabled": true},
+    {"trigger": "Clock", "value": "18:00", "action": {"Scene": 1}, "enabled": true},
+    {"trigger": "Clock", "value": "19:00", "action": {"Scene": 16}, "enabled": true}
+  ]}],
+  "pack": {
+    "format": "prisme.pack.v1",
+    "name": "Fjord",
+    "effects": [
+      {"name": "Last ferry", "scene": "Timeline", "colors": [[11, 21, 67], [235, 152, 76]], "speed": 50, "timeline": {"looping": false, "cues": [{"ms": 1000, "colors": [[1, 2, 3], [4, 5, 6]], "transition": "Hold"}, {"ms": 2000, "colors": [[8, 9, 10], [11, 12, 13]], "transition": "Linear"}]}},
+      {"name": "Polar tide", "scene": "Ocean", "colors": [[5, 16, 53], [84, 229, 193]], "speed": 38, "layers": [{"enabled": true, "art": "Ribbon", "first": [4, 26, 69], "second": [134, 153, 255], "speed": 32, "angle": 16, "mask": [0, 0, 100, 100], "blend_mode": 2, "opacity": 53, "links": [{"source": "Pulse", "target": "Hue", "period_ms": 23000, "range": [0, 15]}]}]}
+    ]
+  }
+}

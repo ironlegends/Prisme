@@ -1,0 +1,8 @@
+SDK name	Controller	Layout	USB or DRAM ID	Source line	Fixture	Fixture slots
+Corsair Dominator Platinum RGB DDR4	dram	12	1B1C:0200	31	0	12
+Corsair Vengeance RGB Pro SL DDR4	dram	10	1B1C:0300	46	1	10
+Corsair Dominator Platinum RGB DDR5	dram	12	1B1C:0600	76	0	12
+Corsair Dominator Titanium RGB DDR5	dram	12	1B1C:0800	91	0	12
+Corsair Vengeance RGB DDR5	dram	10	1B1C:0700	106	1	10
+Corsair Vengeance Shugo Series DDR5	dram	10	1B1C:0A00	121	1	10
+Corsair iCUE Link System Hub	link	fans	1B1C:0C3F	40	2	68

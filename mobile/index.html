@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070c11">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <title>Prisme · Local preview</title>
+  <link rel="icon" href="prisme.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="preview.css">
+  <script type="module" src="preview.mjs"></script>
+</head>
+<body>
+  <header>
+    <h1><img src="prisme.svg" width="34" height="34" alt="">Prisme</h1>
+    <button id="status" aria-haspopup="dialog" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4 0v-4"/></svg>
+      <span id="connection-label">Local preview</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+  </header>
+  <p id="fallback">If the preview doesn’t load, open it through the local web server with JavaScript enabled.</p>
+  <section id="lab-panel" hidden aria-labelledby="lab-mode">
+    <div><h2 id="lab-mode"></h2><span id="lab-clock"></span></div>
+    <p id="lab-message" role="status"></p>
+    <button id="lab-start">Pair this phone</button>
+    <button id="lab-practice" hidden></button>
+    <small>Hardware discovery off · Cooling unavailable</small>
+  </section>
+  <main hidden>
+    <section id="player" aria-label="Lighting preview">
+      <div class="screen"><canvas id="light" width="216" height="100" aria-hidden="true"></canvas></div>
+      <div class="transport">
+        <div aria-live="polite" aria-atomic="true"><h2 id="current"></h2><span id="state"></span></div>
+        <button id="back" aria-label="Previous effect">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5 8 12l11 7Z"/></svg>
+        </button>
+        <button id="pause" aria-label="Pause preview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="symbol"/></svg>
+        </button>
+        <button id="next" aria-label="Next effect">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l11 7-11 7Z"/></svg>
+        </button>
+      </div>
+      <label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <input type="range" id="brightness" aria-label="Preview brightness" min="0" max="100">
+        <span id="level" aria-hidden="true"></span>
+      </label>
+    </section>
+    <section aria-labelledby="presets-title">
+      <h2 id="presets-title">Presets</h2>
+      <div id="presets"></div>
+    </section>
+    <section aria-labelledby="effects-title">
+      <h2 id="effects-title">Effects <span id="count" role="status"></span></h2>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <input type="search" id="search" placeholder="Search effects" aria-label="Search effects" autocomplete="off">
+      </label>
+      <div id="effects"></div>
+      <p id="empty" hidden>No matching effects. <button id="reset">Clear search</button></p>
+    </section>
+  </main>
+  <section id="studio-remote" hidden aria-label="Prisme mobile remote">
+    <h2 id="remote-pc-title">Your PCs</h2>
+    <div class="remote-pc">
+      <div><strong>Prisme · This PC</strong><span id="remote-connection" role="status">Not paired</span></div>
+      <button id="remote-refresh" hidden>Refresh</button>
+      <button id="remote-disconnect" hidden>Disconnect</button>
+    </div>
+    <div id="remote-dashboard" hidden>
+      <form id="trusted-rgb" class="remote-pc" hidden>
+        <label for="trusted-rgb-level">Approved RGB brightness (%)</label>
+        <input id="trusted-rgb-level" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="0–100" required>
+        <button type="submit">Set RGB brightness</button>
+      </form>
+      <section id="remote-monitor" hidden aria-labelledby="remote-monitor-title">
+        <h2 id="remote-monitor-title">Monitoring <button id="remote-metrics-refresh">Read metrics</button></h2>
+        <p id="remote-thermal-note" hidden>Use Refresh for the latest reading. Monitoring must already be running on the PC.</p>
+        <dl id="remote-metrics" hidden></dl>
+        <dl id="remote-sensors" hidden aria-label="Sensors"></dl>
+      </section>
+      <details id="remote-devices" hidden>
+        <summary>Devices <span id="remote-device-count"></span></summary>
+        <div id="remote-device-list"></div>
+      </details>
+      <section id="remote-effects" aria-label="Effects">
+        <form id="remote-search-form" class="search">
+          <input id="remote-search" type="search" placeholder="Search effects" aria-label="Search effects" maxlength="64" autocomplete="off">
+          <button type="submit">Search</button>
+        </form>
+        <div id="remote-effect-choice" hidden>
+          <strong id="remote-effect-name"></strong>
+          <button id="remote-play">Play effect</button><button id="remote-edit">Play and edit</button>
+        </div>
+      </section>
+      <div class="remote-now" role="region" aria-label="Now playing">
+        <button id="remote-effect-settings" aria-haspopup="dialog" disabled>
+          <span class="remote-swatch" aria-hidden="true"><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#6d59a5" stroke="none"/></svg></span>
+          <span><strong id="remote-current">Current effect</strong><small id="remote-output">PC state unavailable</small><small id="remote-fps" hidden></small></span>
+        </button>
+        <div class="remote-transport">
+          <button data-remote-direction="previous" aria-label="Previous effect" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5 8 12l11 7Z"/></svg></button>
+          <button id="remote-pause" disabled>Pause</button>
+          <button data-remote-direction="next" aria-label="Next effect" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l11 7-11 7Z"/></svg></button>
+          <button data-remote-direction="random" aria-label="Shuffle effect" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c5 0 7-12 12-12h3m-4-4 4 4-4 4"/></svg></button>
+        </div>
+        <p id="remote-command" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+  <section id="catalogue" hidden aria-labelledby="catalogue-title">
+    <h2 id="catalogue-title">Studio effects <span id="catalogue-page" role="status"></span></h2>
+    <ul id="catalogue-list" role="list"></ul>
+    <button id="catalogue-reset" type="button" hidden>Show all effects</button>
+    <div class="pager">
+      <button id="catalogue-back">Previous page</button>
+      <button id="catalogue-next">Next page</button>
+    </div>
+  </section>
+  <dialog aria-labelledby="details" id="connection">
+    <div class="dialog-top"><h2 id="details" tabindex="-1">Local preview</h2><button id="done" autofocus>Done</button></div>
+    <section id="overview">
+      <p>Try lighting on this screen. Nothing is sent to your PC or devices.</p>
+      <dl><dt>PC connection</dt><dd>Not paired</dd></dl>
+      <button id="pair-open">Pairing steps</button>
+    </section>
+    <section id="pairing" hidden>
+      <p class="mock-status">No real PC is connected.</p>
+      <p id="scan-error" role="status" hidden>That invitation can’t be opened here. Ask for a new QR.</p>
+      <ol id="pair-guide" class="pair-guide">
+        <li>Keep Prisme open and the PC awake.</li>
+        <li>Connect both devices to the same private Tailscale network.</li>
+        <li>Scan Prisme’s QR with iPhone Camera, or paste the one-use invitation.</li>
+      </ol>
+      <button id="pair-start">Start test</button>
+      <section id="pair-test" aria-label="Pairing rehearsal" hidden>
+        <p id="pair-result" role="status" tabindex="-1"></p>
+        <p id="pair-code" hidden></p>
+        <button id="lab-check" hidden></button>
+        <button id="lab-cancel" hidden></button>
+        <details id="pair-pc">
+          <summary>Simulated PC</summary>
+          <label><input id="pc-awake" type="checkbox" checked>PC awake</label>
+          <label><input id="tailscale" type="checkbox" checked>Tailscale available</label>
+          <button id="issue">Create test invitation</button>
+          <button id="expire" hidden>Expire test invitation</button>
+          <form id="pair-approval" hidden>
+            <label for="compare">Comparison code</label>
+            <input id="compare" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required autocomplete="off" aria-describedby="compare-error">
+            <p id="compare-error" role="alert" hidden>Codes don’t match. Check the code above and try again.</p>
+            <button type="submit">Approve read-only</button>
+          </form>
+          <button id="decline" hidden>Deny test request</button>
+          <button id="revoke" hidden>Revoke test access</button>
+        </details>
+        <button id="pair-scan" hidden>Scan invitation QR</button>
+        <button id="pair-manual" hidden>Enter invitation manually</button>
+        <video id="invite-camera" width="244" height="244" aria-label="Camera preview" autoplay muted playsinline hidden></video>
+        <p id="scan-note" role="status" hidden></p>
+        <form id="pair-form">
+          <label for="invite">Invitation or QR link</label>
+          <input id="invite" type="password" maxlength="2048" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="pair-hint">
+          <p id="pair-hint">Practice with a test invitation, never a live one.</p>
+          <button type="submit">Request read-only access</button>
+        </form>
+      </section>
+    </section>
+  </dialog>
+  <dialog id="remote-settings" aria-labelledby="remote-settings-title">
+    <div class="dialog-top"><h2 id="remote-settings-title">Effect settings</h2><button id="remote-settings-done">Done</button></div>
+    <div class="remote-controls">
+      <button id="remote-power" disabled>Turn lighting off</button>
+      <label>Global brightness <input id="remote-brightness" aria-label="Global brightness" type="range" min="0" max="100" disabled><output id="remote-level" for="remote-brightness">–</output></label>
+      <label>Speed <input id="remote-speed" aria-label="Speed" type="range" min="0" max="100" disabled><output id="remote-rate" for="remote-speed">–</output></label>
+      <label>Primary color <input id="remote-color" type="color" disabled></label>
+      <label id="remote-secondary" hidden>Secondary color <input id="remote-other-color" type="color" disabled></label>
+      <label id="remote-palette-row" hidden>Palette <select id="remote-palette" disabled></select></label>
+      <button id="remote-orientation" hidden disabled>Use vertical direction</button>
+      <p id="remote-settings-note" role="status"></p>
+    </div>
+  </dialog>
+  <dialog id="remote-device-settings" aria-labelledby="remote-device-name">
+    <div class="dialog-top"><h2 id="remote-device-name">Device</h2><button id="remote-device-done">Done</button></div>
+    <div class="remote-controls">
+      <label>Brightness <input id="remote-device-level" aria-label="Device brightness" type="range" min="0" max="100" disabled><output id="remote-device-percent" for="remote-device-level">–</output></label>
+      <p id="remote-device-note" role="status"></p>
+    </div>
+  </dialog>
+</body>
+</html>

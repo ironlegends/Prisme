@@ -1,0 +1,64 @@
+Prisme 0.8.2 | Third-party components
+
+Rust dependencies
+=================
+THIRD-PARTY-COMPLETE.txt lists the source archives and license notices
+for the Windows x64 build, including the Rust standard library notices.
+Its MPL-2.0 text also applies to the two files described below.
+
+Cooling compatibility data
+==========================
+Prisme adapted these files from LibreHardwareMonitor 0.9.6 under MPL-2.0.
+Copyright (C) LibreHardwareMonitor and Contributors.
+Partial Copyright (C) Michael Möller <mmoeller@openhardwaremonitor.org> and Contributors.
+All Rights Reserved.
+
+Both source files are in src/cooling/compatibility/. The models.txt
+identity table is also available offline in the source field of the
+JSON returned by Prisme.exe --cooling-catalog. The chips.txt table
+is for simulation only. Neither table establishes hardware qualification.
+
+https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/tree/3d331e3370efb858411f19511373eff65a218701/LibreHardwareMonitorLib/Hardware
+https://www.mozilla.org/MPL/2.0/
+
+PawnIO.Modules 0.2.11
+=====================
+Prisme.exe embeds IntelMSR (copyright 2025 namazso) and LpcIO
+(copyright 2023 namazso) under the GNU Lesser General Public License,
+version 2.1 or later. See third-party/PawnIO.Modules/COPYING. The
+corresponding sources and their 0BSD headers are under
+third-party/PawnIO.Modules/. See BUILDING.md there and docs/BUILD.md
+for build instructions.
+
+IntelMSR.bin SHA-256 d6ed85d65ab17a22f813ef98207d6d537155ee2ded5976a21cb48413c9b92e5f
+LpcIO.bin SHA-256 b3896a1cab0d808fca31fe2ebcae045d59dac690da87b17c858bb8da357eb45e
+https://github.com/namazso/PawnIO.Modules/releases/tag/0.2.11
+https://github.com/namazso/PawnIO.Modules/tree/52a7e536dff3e53c96917a28caac5e0fa6510696
+
+The PawnIO driver is separate. RAM lighting uses the optional
+SmbusI801.bin module from the same release, also supplied separately.
+
+Phone QR decoder
+================
+qr 0.7.2 by Paul Miller, MIT. The source tree contains the decoder in
+mobile/vendor/qr-decoder.mjs. Prisme.exe embeds it with its MIT notice,
+also reproduced in THIRD-PARTY-COMPLETE.txt. The browser module bundles
+only decodeQR with esbuild 0.28.2 targeting Safari 15.
+
+https://registry.npmjs.org/qr/-/qr-0.7.2.tgz
+Bundled decoder SHA-256 265e284604060ced8fc9374b56f4da79f40b1fd19af6de1c371fcc3169c86c4e
+
+Interoperability references
+===========================
+The EVGA interface uses the request layout documented in NVIDIA's
+nvapi.h and two I2C function identifiers documented by nvapi-sys.
+Both references use the MIT license. The NVIDIA driver is separate.
+https://github.com/NVIDIA/nvapi
+https://crates.io/crates/nvapi-sys
+
+Prisme communicates with OpenRGB through its SDK. The source tree's
+test fixtures describe simulated controllers from OpenRGB 1.1. The
+detector names and compatibility tables identify devices. OpenRGB
+itself is distributed separately under its own license.
+https://openrgb.org/sdk.html
+https://gitlab.com/CalcProgrammer1/OpenRGB/-/tree/8e16de27858cf2be6af54a33ce003df74cb9fd3e

@@ -1,0 +1,29 @@
+{
+  "sha256": "4678FFEC0F48DEAD349AD16D1A7ECFB1D756EEF57549F1A95A0E95A28E1C71AE",
+  "cores": 20,
+  "series": "Synthetic",
+  "run": {
+    "physical_updates": 0,
+    "samples": 513,
+    "govee_segments": 10,
+    "profiles": 16,
+    "usb_reports_encoded": 12000,
+    "cycles": 400,
+    "over_budget": 0,
+    "dxgi_frames": 0,
+    "gdi_frames": 0,
+    "pattern_changes": 400,
+    "average_ms": 1.5440395,
+    "p95_ms": 2.2926
+  },
+  "prisme": {
+    "wsMiB": 49.62,
+    "privateMiB": 92.08,
+    "cpuPct": 0.322
+  },
+  "signalRgb": {
+    "wsMiB": 282.56,
+    "privateMiB": 640.11,
+    "cpuPct": 1.46
+  }
+}

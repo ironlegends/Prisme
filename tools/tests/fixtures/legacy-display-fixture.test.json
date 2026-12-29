@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "startup": {"scene":"Aurora","dial":5,"theme":4,"face":{"blocks":["media","calendar","gpu_temp","canvas"]}},
+  "slots": [
+    {"name":"Old composition","look":{"scene":"Solid","dial":5,"theme":3,"face":{"layout":"banner","blocks":["clock","ram"]}}},
+    {"name":"Screen, retained","look":{"scene":"Screen","grade":{"crop":[2,10,98,90]}}},
+    null
+  ]
+}

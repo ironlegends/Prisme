@@ -1,0 +1,15 @@
+{
+  "sha256": "4678FFEC0F48DEAD349AD16D1A7ECFB1D756EEF57549F1A95A0E95A28E1C71AE",
+  "cores": 20,
+  "series": "Tray",
+  "prisme": {
+    "wsMiB": 14.84,
+    "privateMiB": 2.69,
+    "cpuPct": 0.0
+  },
+  "signalRgb": {
+    "wsMiB": 282.79,
+    "privateMiB": 639.95,
+    "cpuPct": 1.563
+  }
+}

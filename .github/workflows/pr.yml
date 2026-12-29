@@ -1,0 +1,95 @@
+# Select the existing test groups, then report one stable check even on documentation PRs.
+name: Pull request
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      rust: ${{ steps.plan.outputs.rust }}
+      phone: ${{ steps.plan.outputs.phone }}
+      tools: ${{ steps.plan.outputs.tools }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - id: plan
+        shell: bash
+        run: |
+          # The first parent of GitHub's PR merge commit is the base. Include both sides of renames.
+          git diff --no-renames --name-only -z HEAD^1 HEAD > "$RUNNER_TEMP/pr-paths"
+          rust=false phone=false tools=false
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              docs/MACROS.md|docs/PACKS.md) rust=true ;; # Rust tests read these guides.
+              *.md|docs/*|.github/ISSUE_TEMPLATE/*|QUICKSTART.txt|THIRD-PARTY.txt) ;;
+              .github/workflows/rust.yml) rust=true ;;
+              .github/workflows/phone.yml) phone=true ;;
+              .github/workflows/tools.yml) tools=true ;;
+              src/mobile_studio.rs) rust=true; phone=true; tools=true ;;
+              src/mobile_trust/server.rs) rust=true; phone=true ;;
+              src/mobile_origin.rs|src/mobile_pairing*|src/ui/instruments/deck/task.ps1) rust=true; tools=true ;;
+              locales/start.txt) rust=true; tools=true ;; # Embedded by the Windows first-run guide.
+              src/*|locales/*|examples/*|Cargo.*|build.rs) rust=true ;;
+              mobile/contract/*|mobile/pairing*|mobile/index.html|mobile/light.mjs|mobile/preview.*|mobile/prisme.svg|mobile/scan-invitation.mjs|mobile/vendor/*)
+                rust=true; phone=true; tools=true ;;
+              mobile/studio-remote.mjs|mobile/trust-client.mjs) rust=true; phone=true; tools=true ;;
+              mobile/*) rust=true; phone=true ;;
+              proof/video-04/canevas-04.json|tools/mobile-ui-client.mjs|tools/tests/run_all.py) rust=true; tools=true ;;
+              tools/tests/mobile/mobile-token-json-fixture.json) rust=true; tools=true ;;
+              tools/tests/cooling_supervisor_mock*|tools/tests/fixtures/*|tools/tests/mobile/mobile-trust-*.e2e.mjs) rust=true ;;
+              tools/tests/mobile/mobile-app*|tools/tests/mobile/mobile-trust-client.test.mjs) phone=true ;;
+              tools/tests/windows/hidden_desktop.py) tools=true ;; # Also runs the first-run guide test.
+              tools/tests/windows/*) ;; # Interactive Windows checks stay local. See docs/BUILD.md.
+              tools/*|proof/*) tools=true ;;
+              *) rust=true; phone=true; tools=true ;; # New CI or unclassified paths: do not silently skip.
+            esac
+          done < "$RUNNER_TEMP/pr-paths"
+          printf 'rust=%s\nphone=%s\ntools=%s\n' "$rust" "$phone" "$tools" >> "$GITHUB_OUTPUT"
+
+  rust:
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    uses: ./.github/workflows/rust.yml
+  phone:
+    needs: changes
+    if: needs.changes.outputs.phone == 'true'
+    uses: ./.github/workflows/phone.yml
+  tools:
+    needs: changes
+    if: needs.changes.outputs.tools == 'true'
+    uses: ./.github/workflows/tools.yml
+
+  gate:
+    name: PR gate
+    if: always()
+    needs: [changes, rust, phone, tools]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    env:
+      NEEDS: ${{ toJSON(needs) }}
+    steps:
+      - name: Check every planned result
+        shell: python
+        run: |
+          import json, os
+          jobs = json.loads(os.environ["NEEDS"])
+          if jobs["changes"]["result"] != "success":
+              raise SystemExit("Could not determine the required checks")
+          for name in ("rust", "phone", "tools"):
+              expected = {"true": "success", "false": "skipped"}[jobs["changes"]["outputs"][name]]
+              actual = jobs[name]["result"]
+              print(f"{name}: {actual} (expected {expected})")
+              if actual != expected:
+                  raise SystemExit(1)

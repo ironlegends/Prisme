@@ -1,0 +1,58 @@
+# Format, Clippy and Rust tests, then the phone page against the real server. Read-only, no secret.
+# Three jobs at once: compiling takes nearly all the time, and each build needs its own dependencies.
+name: Rust
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RUSTUP_TOOLCHAIN: 1.100.1
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: 0
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    # Only the default branch can seed a cache shared by future pull requests.
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Lint
+            group: lint
+          - name: Ordinary and owner builds
+            group: rust
+          - name: Phone lab
+            group: lab
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Restore the dependencies
+        id: cache
+        if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/AppData/Roaming/npm
+            target
+          key: ${{ matrix.group }}-${{ hashFiles('Cargo.lock', '.github/workflows/rust.yml') }}
+      - name: Install Rust
+        run: rustup toolchain install 1.100.1 --profile minimal --component clippy --component rustfmt
+      - name: Install Playwright
+        if: matrix.group == 'lab' && steps.cache.outputs.cache-hit != 'true'
+        run: npm install --ignore-scripts --global --prefix "$env:APPDATA\npm" playwright@1.66.0
+      - name: Run the checks
+        run: python -X utf8 tools/tests/run_all.py ${{ matrix.group }}
+      - name: Keep only the dependencies in the cache
+        if: steps.cache.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
+        run: cargo clean --package prisme

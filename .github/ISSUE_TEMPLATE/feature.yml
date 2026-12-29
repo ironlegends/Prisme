@@ -1,0 +1,17 @@
+# Describe one use case and how a contributor can tell it is solved.
+name: Feature request
+description: Suggest a focused improvement to Prisme.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a successful result look like?
+    validations:
+      required: true

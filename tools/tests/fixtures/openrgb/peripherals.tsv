@@ -1,0 +1,112 @@
+SDK name	Category	VID:PID	Detector line	Fixture	LED slots
+ASUS ROG Azoth USB	Keyboard	0B05:1A83	462	0	81
+ASUS ROG Balteus	Mouse mat	0B05:1891	541	1	15
+ASUS ROG Balteus Qi	Mouse mat	0B05:1890	542	1	15
+ASUS ROG Claymore	Keyboard	0B05:184D	464	2	88
+ASUS ROG Falchion (Wired)	Keyboard	0B05:193C	465	3	68
+ASUS ROG Gladius II	Mouse	0B05:1845	492	4	3
+ASUS ROG Gladius II Core	Mouse	0B05:18DD	491	5	2
+ASUS ROG Gladius II Origin	Mouse	0B05:1877	493	4	3
+ASUS ROG Gladius III	Mouse	0B05:197B	498	6	3
+ASUS ROG Gladius III Core	Mouse	0B05:1C8D	499	7	2
+ASUS ROG Gladius III Wireless AimPoint USB	Mouse	0B05:1A70	503	8	1
+ASUS ROG Keris	Mouse	0B05:195C	524	5	2
+ASUS ROG Keris Wireless AimPoint USB	Mouse	0B05:1A66	528	8	1
+ASUS ROG Pugio	Mouse	0B05:1846	513	4	3
+ASUS ROG Pugio II (Wired)	Mouse	0B05:1906	514	9	3
+ASUS ROG Spatha Wired	Mouse	0B05:181C	535	10	3
+ASUS ROG Strix Evolve	Mouse	0B05:185B	534	11	1
+ASUS ROG Strix Flare	Keyboard	0B05:1875	467	12	107
+ASUS ROG Strix Flare II	Keyboard	0B05:19FE	471	13	106
+ASUS ROG Strix Flare II Animate	Keyboard	0B05:19FC	470	14	134
+ASUS ROG Strix Impact	Mouse	0B05:1847	516	15	1
+ASUS ROG Strix Impact II	Mouse	0B05:18E1	517	16	3
+ASUS ROG Strix Impact III	Mouse	0B05:1A88	523	17	2
+ASUS ROG Strix Scope	Keyboard	0B05:18F8	472	18	106
+ASUS ROG Strix Scope II	Keyboard	0B05:1AB3	477	19	107
+ASUS ROG Strix Scope II 96 Wireless USB	Keyboard	0B05:1AAE	479	20	101
+ASUS ROG Strix Scope II RX	Keyboard	0B05:1AB5	478	19	107
+ASUS ROG Strix Scope NX Wireless Deluxe USB	Keyboard	0B05:19F6	475	18	106
+ASUS ROG Strix Scope RX	Keyboard	0B05:1951	473	18	106
+ASUS TUF Gaming K1	Keyboard	0B05:1945	481	21	5
+ASUS TUF Gaming K3	Keyboard	0B05:194B	482	22	104
+ASUS TUF Gaming K3 GEN II	Keyboard	0B05:1B30	483	23	97
+ASUS TUF Gaming K5	Keyboard	0B05:1899	484	24	5
+ASUS TUF Gaming K7	Keyboard	0B05:18AA	485	22	104
+ASUS TUF Gaming M3	Mouse	0B05:1910	530	15	1
+ASUS TUF Gaming M3 Gen II	Mouse	0B05:1A9B	531	25	1
+ASUS TUF Gaming M5	Mouse	0B05:1898	532	26	1
+Asus ROG Chakram (Wired)	Mouse	0B05:18E3	506	9	3
+Asus ROG Chakram Core	Mouse	0B05:1958	507	5	2
+Asus ROG Chakram X USB	Mouse	0B05:1A18	508	27	3
+Asus ROG Spatha X USB	Mouse	0B05:1977	510	27	3
+Corsair Glaive RGB	Mouse	1B1C:1B34	206	28	15
+Corsair Glaive RGB PRO	Mouse	1B1C:1B74	207	28	15
+Corsair Harpoon RGB	Mouse	1B1C:1B3C	208	28	15
+Corsair Harpoon RGB PRO	Mouse	1B1C:1B75	209	28	15
+Corsair Ironclaw RGB	Mouse	1B1C:1B5D	210	29	15
+Corsair K55 RGB	Keyboard	1B1C:1B3D	182	30	3
+Corsair K55 RGB PRO XT	Keyboard	1B1C:1BA1	239	31	111
+Corsair K65 LUX RGB	Keyboard	1B1C:1B37	184	32	113
+Corsair K65 Mini	Keyboard	1B1C:1BAF	234	33	64
+Corsair K65 RGB	Keyboard	1B1C:1B17	183	32	113
+Corsair K65 RGB RAPIDFIRE	Keyboard	1B1C:1B39	185	32	113
+Corsair K68 RGB	Keyboard	1B1C:1B4F	186	32	113
+Corsair K70 LUX RGB	Keyboard	1B1C:1B33	191	34	116
+Corsair K70 RGB	Keyboard	1B1C:1B13	189	32	113
+Corsair K70 RGB MK.2	Keyboard	1B1C:1B49	193	35	116
+Corsair K70 RGB PRO Optomechanical	Keyboard	1B1C:1BC6	196	32	113
+Corsair K70 RGB RAPIDFIRE	Keyboard	1B1C:1B38	192	36	116
+Corsair K95 RGB	Keyboard	1B1C:1B11	197	37	135
+Corsair K95 RGB PLATINUM	Keyboard	1B1C:1B2D	198	38	139
+Corsair M65	Mouse	1B1C:1B12	211	28	15
+Corsair M65 PRO	Mouse	1B1C:1B2E	212	28	15
+Corsair M65 RGB Elite	Mouse	1B1C:1B5A	213	28	15
+Corsair MM800 RGB Polaris	Mouse mat	1B1C:1B3B	224	39	15
+Corsair Nightsword	Mouse	1B1C:1B5C	214	28	15
+Corsair Sabre RGB	Mouse	1B1C:1B2F	218	40	15
+Corsair Scimitar Elite RGB	Mouse	1B1C:1B8B	217	28	15
+Corsair Scimitar PRO RGB	Mouse	1B1C:1B3E	216	28	15
+Corsair Scimitar RGB	Mouse	1B1C:1B1E	215	28	15
+Corsair Strafe	Keyboard	1B1C:1B20	200	32	113
+Corsair Strafe MK.2	Keyboard	1B1C:1B48	202	36	116
+Logitech G600 Gaming Mouse	Mouse	046D:C24A	1547	41	1
+Logitech G933 Lightsync Headset	Headset	046D:0A5B	1553	42	2
+Nollie 1CH	Strip controller	16D2:1F11	38	43	43
+Nollie 8CH	Strip controller	16D2:1F01	37	44	30
+Razer Kraken Kitty V2 Pro	Headset	1532:0554	439	45	4
+Razer Kraken Kitty V3 Pro (Wired)	Headset	1532:0587	442	46	10
+Razer Kraken V3	Headset	1532:0549	438	47	1
+Razer Kraken V3 HyperSense	Headset	1532:0533	436	48	1
+Razer Kraken V3 X	Headset	1532:0537	437	47	1
+Razer Kraken V4 (Wired)	Headset	1532:056B	440	49	9
+SteelSeries Apex (OG)/Apex Fnatic	Keyboard	1038:1202	559	50	5
+SteelSeries Apex 3	Keyboard	1038:161A	543	51	10
+SteelSeries Apex 3 TKL	Keyboard	1038:1622	544	52	8
+SteelSeries Apex 350	Keyboard	1038:1206	560	50	5
+SteelSeries Apex 5	Keyboard	1038:161C	545	53	112
+SteelSeries Apex 7	Keyboard	1038:1612	546	53	112
+SteelSeries Apex 7 TKL	Keyboard	1038:1618	547	53	112
+SteelSeries Apex 9 Mini	Keyboard	1038:1620	549	54	112
+SteelSeries Apex 9 TKL	Keyboard	1038:1634	548	55	112
+SteelSeries Apex M750	Keyboard	1038:0616	558	53	112
+SteelSeries Apex Pro	Keyboard	1038:1610	550	53	112
+SteelSeries Apex Pro 3	Keyboard	1038:1640	561	53	112
+SteelSeries Apex Pro TKL	Keyboard	1038:1614	551	53	112
+SteelSeries Apex Pro TKL 2023 Wired	Keyboard	1038:1628	552	56	112
+SteelSeries Apex Pro TKL Gen 3 Wired	Keyboard	1038:1642	555	56	112
+SteelSeries Arctis 5	Headset	1038:1250	524	57	2
+SteelSeries Arctis Nova 3	Headset	1038:12EC	523	58	2
+SteelSeries QCK Prism Cloth Medium	Mouse mat	1038:150A	530	59	2
+SteelSeries Rival 100	Mouse	1038:1702	489	60	1
+SteelSeries Rival 105	Mouse	1038:1814	491	60	1
+SteelSeries Rival 106	Mouse	1038:1816	492	60	1
+SteelSeries Rival 110	Mouse	1038:1729	493	60	1
+SteelSeries Rival 300	Mouse	1038:1710	494	61	2
+SteelSeries Rival 310	Mouse	1038:1720	502	62	2
+SteelSeries Rival 600	Mouse	1038:1724	505	63	8
+SteelSeries Rival 650	Mouse	1038:172B	507	64	8
+SteelSeries Rival 700	Mouse	1038:1700	509	61	2
+SteelSeries Rival 710	Mouse	1038:1730	510	61	2
+SteelSeries Sensei 310	Mouse	1038:1722	517	62	2
+SteelSeries Sensei TEN	Mouse	1038:1832	515	62	2

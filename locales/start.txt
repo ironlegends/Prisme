@@ -1,0 +1,31 @@
+Configurer Prisme|Set up Prisme
+English|Français
+Sans OpenRGB, explore les scènes et simule le refroidissement hors ligne.|Preview scenes and simulate fan curves offline without OpenRGB.
+Microsoft Visual C++ x64|Microsoft Visual C++ x64
+Télécharger chez Microsoft|Download from Microsoft
+Vérifier le fichier…|Verify file…
+OpenRGB 1.1  ·  Facultatif|OpenRGB 1.1  ·  Optional
+Télécharger OpenRGB|Download OpenRGB
+Choisir le ZIP…|Choose ZIP…
+Annuler|Cancel
+Vérifier à nouveau|Check again
+Ouvrir Prisme|Open Prisme
+Action impossible. Vérifie le chemin et les fichiers ou consulte QUICKSTART.txt.|Could not complete this step. Check the path and files or see QUICKSTART.txt.
+Prêt|Ready
+Requis|Required
+Le composant requis pour démarrer Prisme est présent.|The runtime Prisme needs to start is present.
+Télécharge et vérifie le fichier. Exécute-le toi-même, puis choisis Vérifier à nouveau.|Download and verify the file. Run the installer yourself, then choose Check again.
+Kit détecté|Kit found
+Kit incomplet|Incomplete kit
+Application détectée|App found
+Kit absent|No kit found
+Prisme contrôle le kit avant son lancement dans Appareils. La détection peut modifier les couleurs.|Prisme checks the kit before you start it in Devices. Scanning can change lighting.
+Le dossier existe déjà. Pour préparer un nouveau kit, extrais Prisme dans un autre dossier.|This folder already exists. To prepare a new kit, extract Prisme to another folder.
+Avec un serveur existant, choisis Vérifier OpenRGB dans Appareils. Le kit reste facultatif.|For an existing server, choose Check OpenRGB in Devices. The portable kit is optional.
+Pour plus de périphériques RVB, choisis le ZIP officiel. Le kit sera préparé sans démarrer OpenRGB.|For more RGB devices, choose the official ZIP. Setup prepares the kit without starting OpenRGB.
+Prisme.exe absent ou différent. Extrais tout le ZIP dans un nouveau dossier.|Missing or mismatched Prisme.exe. Extract the whole ZIP to a new folder.
+Dans Prisme, ouvre Découvrir pour essayer une scène en aperçu local.|In Prisme, open Discover to try a scene in Local preview.
+Les téléchargements ouvrent ton navigateur. Tu peux aussi choisir des fichiers déjà téléchargés.|Downloads open in your browser. You can also choose files you already have.
+Fichier Microsoft vérifié. Lance le fichier sélectionné, installe Visual C++ et vérifie à nouveau.|Microsoft file verified. Run the selected installer yourself, install Visual C++ and check again.
+Fichier refusé. Utilise le téléchargement Microsoft proposé ici.|File rejected. Use the Microsoft download offered here.
+ZIP ou filtre refusé. Utilise les fichiers officiels de cette version.|ZIP or filter rejected. Use the official files for this release.

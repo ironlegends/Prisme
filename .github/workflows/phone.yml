@@ -1,0 +1,27 @@
+# The phone app in WebKit, the engine of Safari, against a simulated PC. Read-only, no secret.
+# In the Linux image of Playwright, which already holds WebKit: installing it took longer than the tests.
+name: Phone app
+
+on: workflow_call
+
+permissions:
+  contents: read
+
+jobs:
+  webkit:
+    name: WebKit
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Playwright
+        run: npm install --ignore-scripts --prefix .local playwright@1.66.0
+      - name: Run the checks
+        run: |
+          export PRISME_MOBILE_LAB_PLAYWRIGHT="$PWD/.local/node_modules/playwright/index.mjs"
+          tests="tools/tests/mobile/mobile-app.test.mjs tools/tests/mobile/mobile-trust-client.test.mjs"
+          ls $tests # Node ignores a missing file when it finds the other one.
+          node --test --test-reporter=spec $tests

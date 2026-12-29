@@ -1,0 +1,45 @@
+{
+  "format": "prisme.pack.v1",
+  "name": "Lanterns",
+  "effects": [
+    {
+      "name": "Amber arcade",
+      "scene": { "Art": "Arches" },
+      "colors": [[59, 9, 25], [255, 145, 57]],
+      "speed": 27,
+      "layers": [
+        {
+          "enabled": true, "art": "Lantern",
+          "first": [45, 14, 57], "second": [255, 219, 94],
+          "speed": 44, "angle": 0, "mask": [0, 0, 100, 100],
+          "blend_mode": 1, "opacity": 36,
+          "links": [{"source": "Triangle", "target": "Opacity", "period_ms": 6200,
+                     "range": [16, 54], "phase": 18, "curve": "Smooth"}]
+        }
+      ]
+    },
+    {
+      "name": "Silk market",
+      "scene": "Gradient",
+      "vertical": true,
+      "colors": [[34, 7, 67], [211, 43, 62]],
+      "speed": 50,
+      "layers": [
+        {
+          "enabled": true, "art": "Veil",
+          "first": [67, 16, 41], "second": [255, 161, 94],
+          "speed": 33, "angle": 27, "mask": [0, 0, 100, 100],
+          "blend_mode": 2, "opacity": 70
+        },
+        {
+          "enabled": true, "art": "Tartan",
+          "first": [22, 12, 71], "second": [252, 137, 69],
+          "speed": 8, "angle": 312, "mask": [0, 0, 60, 100],
+          "blend_mode": 0, "opacity": 26,
+          "links": [{"source": "Triangle", "target": "PositionX", "period_ms": 18000,
+                     "curve": "Smooth", "range": [0, 40]}]
+        }
+      ]
+    }
+  ]
+}
